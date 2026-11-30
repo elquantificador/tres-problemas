@@ -6,10 +6,10 @@
 
 # Librerías
 
-if(!require(tidyverse)) install.packages("tidyverse", repos = "http://cran.us.r-project.org")
-if(!require(readxl)) install.packages("readxl", repos = "http://cran.us.r-project.org")
-if(!require(survey)) install.packages("survey", repos = "http://cran.us.r-project.org")
-if(!require(patchwork)) install.packages("patchwork", repos = "http://cran.us.r-project.org")
+library(tidyverse)
+library(readxl)
+library(survey)
+library(patchwork)
 
 # Datos
 
@@ -17,32 +17,32 @@ if(!require(patchwork)) install.packages("patchwork", repos = "http://cran.us.r-
 
 # Ejecutamos el script de de femicidios_wrangling.R
 
-source('code/reg_civil_wrangling.R') # Carga los datos del Registro Civil
+source('code/cleaning/01_clean_registro_civil.R') # Carga los datos del Registro Civil
 
 # Carga de Datos del Ministerio de Gobierno
 
-source('code/min_gob_wrangling.R')
+source('code/cleaning/02_clean_mingob.R')
 
 # Carga de datos del Fiscalía (Femicidios Oficiales + Otras Muertes)
 
 muertes_fem<-
-  read.csv('data/muertes_fem_fiscalia.csv') %>% 
+  read.csv('data/raw/muertes_fem_fiscalia.csv') %>% 
   filter(tipo!= 'Total')
 
 # Se construye una base de solamente los totales
 
 femicidios_totales <-
-  read.csv('data/muertes_fem_fiscalia.csv') %>% 
+  read.csv('data/raw/muertes_fem_fiscalia.csv') %>% 
   filter(tipo == 'Total')
 
 # Carga de datos de Fundación ALDEA 
 
 fem_aldea <- 
-  read_xlsx('data/femicidios_aldea.xlsx')
+  read_xlsx('data/raw/femicidios_aldea.xlsx')
 
 # Carga de datos de la Fiscalía (Denuncias)
 
-source('code/fiscalia_denuncias_wrangling.R')
+source('code/cleaning/03_clean_fiscalia_denuncias.R')
 
 # Nota: Tanto datos de ALDEA como datos de Fiscalía tuvieron que ser manualmente copiados de la página web
 # para poder  ser utilizados en el análisis. 
@@ -118,9 +118,9 @@ femicidios_col
 
 # Guardar la imagen
 
-png("images/graf1-femicidios-vs-otros.png", width = 900, height = 650, unit = 'px')
+png("outputs/graphs/graf1-femicidios-vs-otros.png", width = 900, height = 650, unit = 'px')
 
-femicidios_col
+print(femicidios_col)
 
 dev.off()
 
@@ -192,9 +192,9 @@ fge_change
 
 # Guardar la imagen
 
-png("images/graf2-femicidios-fiscalia.png", width = 900, height = 650, unit = 'px')
+png("outputs/graphs/graf2-femicidios-fiscalia.png", width = 900, height = 650, unit = 'px')
 
-fem_fiscalia_col
+print(fem_fiscalia_col)
 
 dev.off()
 
@@ -239,7 +239,7 @@ grafge2<-
 
 grafge2
 
-ggsave("images/graf2-fge-comparacion.png", device = "png", width = 12.5, height = 7, dpi = 900)
+ggsave("outputs/graphs/graf2-fge-comparacion.png", device = "png", width = 12.5, height = 7, dpi = 900)
 
 ## Muertes Violentas Hombres vs Mujeres
 #### Datos Registro Civil
@@ -295,7 +295,7 @@ muertes_violentas_perclin <-
   
 muertes_violentas_perclin 
 
-ggsave("images/graf3-inec-genero-comp.png", device = "png", width = 12.5, height = 7, dpi = 900)
+ggsave("outputs/graphs/graf3-inec-genero-comp.png", device = "png", width = 12.5, height = 7, dpi = 900)
 
 ## Muertes Violentas Solo Mujeres
 ### Datos Registro Civil
@@ -317,9 +317,9 @@ muertes_violentas_col_wom
 
 # Guardar la imagen
 
-png("images/graf3-femicidios-registro-civil.png", width = 900, height = 650, unit = 'px')
+png("outputs/graphs/graf3-femicidios-registro-civil.png", width = 900, height = 650, unit = 'px')
 
-muertes_violentas_col_wom
+print(muertes_violentas_col_wom)
 
 dev.off()
 
@@ -365,7 +365,7 @@ fem_conjunto2 <-
 
 fem_conjunto2
 
-ggsave("images/graf4-comparacion.png", device = "png", width = 12.5, height = 7, dpi = 900)
+ggsave("outputs/graphs/graf4-comparacion.png", device = "png", width = 12.5, height = 7, dpi = 900)
 
 ## Femicidios conjunto (solo fuentes con mismos años Aldea y FGE)
 

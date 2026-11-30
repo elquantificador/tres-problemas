@@ -1,16 +1,31 @@
-.Rproj.user
+# RStudio y R
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
+Rplots.pdf
 
-data/EDG_2020.sav
-data/BDD_EDG_2019.sav
-data/EDG_2018.sav
-data/BBD_EDG_2017_spss.sav
-data/EDG_2016.sav
-data/EDG_2015.sav
-data/EDG_2014.sav
-data/EDG_2013.sav
-data/EDG_2012.sav
-data/EDG_2011.sav
-.Rproj.user
+# Datos: se regeneran con MASTER.R y se documentan en documentation/
+data/raw/*
+data/intermediate/*
+data/final/*
+!data/raw/README.md
+!data/intermediate/README.md
+!data/final/README.md
+
+# Insumos versionados desde la publicación original. No tienen descarga
+# automática (Fiscalía, Ministerio de Gobierno y ALDEA) o, en el caso de
+# EDG_2021.sav, ya venían en el repositorio. Ver documentation/ficha.md.
+!data/raw/EDG_2021.sav
+!data/raw/femicidios_aldea.xlsx
+!data/raw/fiscalia_denuncias.xlsx
+!data/raw/homicidios_intencionales_mingob.xls
+!data/raw/muertes_fem_fiscalia.csv
+
+# Renders del artículo
+article/index.html
+article/*_files/
+
+# Intermedios del PDF del artículo. El PDF final, outputs/pdf/, se versiona.
+code/pdf/build/
+code/pdf/__pycache__/

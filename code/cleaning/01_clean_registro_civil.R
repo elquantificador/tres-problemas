@@ -8,35 +8,35 @@
 
 # Este código es para instalar las librerías que necesite el usuario para compilar el código
 
-if(!require(haven)) install.packages("haven", repos = "http://cran.us.r-project.org")
-if(!require(tidyverse)) install.packages("tidyverse", repos = "http://cran.us.r-project.org")
-if(!require(labelled)) install.packages("labelled", repos = "http://cran.us.r-project.org")
-if(!require(DataCombine)) install.packages("DataCombine", repos = "http://cran.us.r-project.org")
+library(haven)
+library(tidyverse)
+library(labelled)
+library(DataCombine)
 
 # Datos ---------------------------------------------------------------------------------------------------
 
 # Cargar bases de datos (descargadas del INEC) para la información del Registro Civil
 
 # Los .sav de 2011 a 2020 están en .gitignore; se descargan del INEC y se detiene el script si faltan
-archivos_edg <- paste0("data/", c(paste0("EDG_", c(2011:2016, 2018, 2020), ".sav"),
+archivos_edg <- paste0("data/raw/", c(paste0("EDG_", c(2011:2016, 2018, 2020), ".sav"),
                                    "BBD_EDG_2017_spss.sav", "BDD_EDG_2019.sav"))
 archivos_faltantes <- archivos_edg[!file.exists(archivos_edg)]
 if (length(archivos_faltantes) > 0) {
-  stop("Falta(n) en data/: ", paste(basename(archivos_faltantes), collapse = ", "),
+  stop("Falta(n) en data/raw/: ", paste(basename(archivos_faltantes), collapse = ", "),
        ". Descárgalos de https://www.ecuadorencifras.gob.ec/defunciones-generales/")
 }
 
-deaths_2021 <- read_spss("data/EDG_2021.sav")
-deaths_2020 <- read_spss("data/EDG_2020.sav")
-deaths_2019 <- read_spss("data/BDD_EDG_2019.sav")
-deaths_2018 <- read_spss("data/EDG_2018.sav")
-deaths_2017 <- read_spss("data/BBD_EDG_2017_spss.sav")
-deaths_2016 <- read_spss("data/EDG_2016.sav")
-deaths_2015 <- read_spss("data/EDG_2015.sav")
-deaths_2014 <- read_spss("data/EDG_2014.sav")
-deaths_2013 <- read_spss("data/EDG_2013.sav")
-deaths_2012 <- read_spss("data/EDG_2012.sav")
-deaths_2011 <- read_spss("data/EDG_2011.sav")
+deaths_2021 <- read_spss("data/raw/EDG_2021.sav")
+deaths_2020 <- read_spss("data/raw/EDG_2020.sav")
+deaths_2019 <- read_spss("data/raw/BDD_EDG_2019.sav")
+deaths_2018 <- read_spss("data/raw/EDG_2018.sav")
+deaths_2017 <- read_spss("data/raw/BBD_EDG_2017_spss.sav")
+deaths_2016 <- read_spss("data/raw/EDG_2016.sav")
+deaths_2015 <- read_spss("data/raw/EDG_2015.sav")
+deaths_2014 <- read_spss("data/raw/EDG_2014.sav")
+deaths_2013 <- read_spss("data/raw/EDG_2013.sav")
+deaths_2012 <- read_spss("data/raw/EDG_2012.sav")
+deaths_2011 <- read_spss("data/raw/EDG_2011.sav")
 
 # Manipulación --------------------------------------------------------------------------------------------
 

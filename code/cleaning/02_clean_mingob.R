@@ -8,18 +8,18 @@
 
 # Este código es para instalar las librerías que necesite el usuario para compilar el código
 
-if(!require(haven)) install.packages("haven", repos = "http://cran.us.r-project.org")
-if(!require(tidyverse)) install.packages("tidyverse", repos = "http://cran.us.r-project.org")
-if(!require(labelled)) install.packages("labelled", repos = "http://cran.us.r-project.org")
-if(!require(readxl)) install.packages("labelled", repos = "http://cran.us.r-project.org")
+library(haven)
+library(tidyverse)
+library(labelled)
+library(readxl)
 
-source('code/reg_civil_wrangling.R') # Carga los datos del Registro Civil
+source('code/cleaning/01_clean_registro_civil.R') # Carga los datos del Registro Civil
 # Datos ---------------------------------------------------------------------------------------------------
 
 # Para poder cargar esta base de datos, fue necesario eliminar la imagen (logo del MinGob) para que R
 # no me arroje un error
 
-mingob <- read_excel('data/homicidios_intencionales_mingob.xls',
+mingob <- read_excel('data/raw/homicidios_intencionales_mingob.xls',
                       col_names = c('tipo', 'provincia', 'canton',
                                      'mes','anio','tipo_arma','edad_edad',
                                      'sexo','cantidad_hom'),
@@ -67,7 +67,7 @@ femicidios_mingob_month <-
 # Cargamos la base de la FGE
 
 fge<-
-  read.csv('data/muertes_fem_fiscalia.csv') %>% 
+  read.csv('data/raw/muertes_fem_fiscalia.csv') %>% 
   filter(tipo == 'Total') %>% 
   select(-tipo) %>% 
   mutate(fuente = 'FGE')
@@ -89,7 +89,7 @@ fge_change
 # Cargamos la base de ALDEA
 
 aldea <- 
-  read_xlsx('data/femicidios_aldea.xlsx',
+  read_xlsx('data/raw/femicidios_aldea.xlsx',
              col_names = c('año','cantidad'),
              skip = 1) %>% 
   mutate(fuente = 'ALDEA')
@@ -112,7 +112,7 @@ aldea_change
 
 # Cargamos la base del Registro Civil
 
-source('code/reg_civil_wrangling.R')
+source('code/cleaning/01_clean_registro_civil.R')
 
 reg_civil <- 
   deaths_total_yearly_wom %>% 
