@@ -1,0 +1,154 @@
+{
+  "id": "femicidios-2023-grafico2",
+  "kind": "panel-ci",
+  "config": {
+    "heading": {
+      "title": "Denuncias de Femicidios en Ecuador 2014-2022",
+      "subtitle": "Fuente: Fiscalía General del Estado (FGE)"
+    },
+    "source_note": "Se muestran las denuncias del delito de femicidio (art. 141 del COIP) anualmente en el panel derecho y la tasa de crecimiento anual de las mismas en el panel derecho. Los datos provienen de un pedido de información realizado a la FGE (estadistica@fiscalia.gob.ec) por los autores, presentando las denuncias desde agosto de 2014 hasta octubre de 2022. Se toman en cuenta el número de registros (filas) por año existentes en la base de datos, puesto que un mayor número de víctimas o de noticias de delito (NDD) no necesariamente comprende un mayor número de delitos o denuncias en sí.",
+    "panel": "panel",
+    "category": "anio",
+    "series": "serie",
+    "value": "valor",
+    "category_label": "Año",
+    "hide_legend": true,
+    "bar_stroke": "#000000",
+    "bar_width": 0.7,
+    "height": 380,
+    "height_compact": 300,
+    "panels": [
+      {
+        "id": "denuncias",
+        "mark": "bar",
+        "y_label": "Número de denuncias de femicidios",
+        "value_label": "Denuncias",
+        "decimals": 0,
+        "value_domain": [0, 120],
+        "value_ticks": [0, 30, 60, 90],
+        "palette": {
+          "Denuncias": "#88398a"
+        }
+      },
+      {
+        "id": "variacion",
+        "mark": "line",
+        "category_order": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022"],
+        "y_label": "Variación anual (%)",
+        "value_label": "Variación anual",
+        "value_unit": "%",
+        "decimals": 1,
+        "value_domain": [-35, 215],
+        "value_ticks": [0, 50, 100, 150, 200],
+        "palette": {
+          "Variación anual": "#88398a"
+        }
+      }
+    ]
+  },
+  "source_script": "code/analysis/02_export_observable_json.R",
+  "data": [
+    {
+      "panel": "denuncias",
+      "anio": "2014",
+      "serie": "Denuncias",
+      "valor": 23
+    },
+    {
+      "panel": "denuncias",
+      "anio": "2015",
+      "serie": "Denuncias",
+      "valor": 71
+    },
+    {
+      "panel": "denuncias",
+      "anio": "2016",
+      "serie": "Denuncias",
+      "valor": 75
+    },
+    {
+      "panel": "denuncias",
+      "anio": "2017",
+      "serie": "Denuncias",
+      "valor": 109
+    },
+    {
+      "panel": "denuncias",
+      "anio": "2018",
+      "serie": "Denuncias",
+      "valor": 77
+    },
+    {
+      "panel": "denuncias",
+      "anio": "2019",
+      "serie": "Denuncias",
+      "valor": 93
+    },
+    {
+      "panel": "denuncias",
+      "anio": "2020",
+      "serie": "Denuncias",
+      "valor": 80
+    },
+    {
+      "panel": "denuncias",
+      "anio": "2021",
+      "serie": "Denuncias",
+      "valor": 85
+    },
+    {
+      "panel": "denuncias",
+      "anio": "2022",
+      "serie": "Denuncias",
+      "valor": 73
+    },
+    {
+      "panel": "variacion",
+      "anio": "2015",
+      "serie": "Variación anual",
+      "valor": 208.7
+    },
+    {
+      "panel": "variacion",
+      "anio": "2016",
+      "serie": "Variación anual",
+      "valor": 5.6
+    },
+    {
+      "panel": "variacion",
+      "anio": "2017",
+      "serie": "Variación anual",
+      "valor": 45.3
+    },
+    {
+      "panel": "variacion",
+      "anio": "2018",
+      "serie": "Variación anual",
+      "valor": -29.4
+    },
+    {
+      "panel": "variacion",
+      "anio": "2019",
+      "serie": "Variación anual",
+      "valor": 20.8
+    },
+    {
+      "panel": "variacion",
+      "anio": "2020",
+      "serie": "Variación anual",
+      "valor": -14
+    },
+    {
+      "panel": "variacion",
+      "anio": "2021",
+      "serie": "Variación anual",
+      "valor": 6.2
+    },
+    {
+      "panel": "variacion",
+      "anio": "2022",
+      "serie": "Variación anual",
+      "valor": -14.1
+    }
+  ]
+}
