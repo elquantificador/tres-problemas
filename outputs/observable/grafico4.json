@@ -1,0 +1,159 @@
+{
+  "id": "femicidios-2023-grafico4",
+  "kind": "facet-bar",
+  "config": {
+    "heading": {
+      "title": "Muertes Violentas de Mujeres/Femicidios en Ecuador 2014-2021",
+      "subtitle": "Comparación entre fuentes Fundación ALDEA, Fiscalía General (FGE) y Registro Civil"
+    },
+    "source_note": "Nota: se presentan datos de muertes violentas de mujeres de diversas fuentes del Ecuador en los períodos para los que existen disponibilidad de datos. Los datos del Registro Civil contienen todas las muertes categorizadas como muertes violentas y las muertes violentas de la FGE provienen de un reporte oficial del la Comisión Especial de Estadística de Seguridad, Justicia, Crimen y Transparencia. Los datos de la Fundación ALDEA constituyen un indicador alternativo de los femicidios y no son necesariamente comparables cada año por problemas metodológicos.",
+    "x": "anio",
+    "series": "fuente",
+    "series_order": ["ALDEA", "FGE", "Registro Civil"],
+    "y": "cantidad",
+    "show_labels": false,
+    "value_axis_label": "Número de femicidios",
+    "palette": {
+      "ALDEA": "#88398a",
+      "FGE": "#52307c",
+      "Registro Civil": "#ca93d9"
+    },
+    "tip_fields": [
+      {
+        "field": "anio",
+        "label": "Año"
+      },
+      {
+        "field": "fuente",
+        "label": "Fuente"
+      },
+      {
+        "field": "cantidad",
+        "label": "Muertes"
+      }
+    ]
+  },
+  "source_script": "code/analysis/02_export_observable_json.R",
+  "data": [
+    {
+      "anio": "2014",
+      "fuente": "FGE",
+      "cantidad": 69
+    },
+    {
+      "anio": "2015",
+      "fuente": "FGE",
+      "cantidad": 172
+    },
+    {
+      "anio": "2016",
+      "fuente": "FGE",
+      "cantidad": 177
+    },
+    {
+      "anio": "2017",
+      "fuente": "FGE",
+      "cantidad": 196
+    },
+    {
+      "anio": "2018",
+      "fuente": "FGE",
+      "cantidad": 139
+    },
+    {
+      "anio": "2019",
+      "fuente": "FGE",
+      "cantidad": 149
+    },
+    {
+      "anio": "2020",
+      "fuente": "FGE",
+      "cantidad": 165
+    },
+    {
+      "anio": "2021",
+      "fuente": "FGE",
+      "cantidad": 227
+    },
+    {
+      "anio": "2021",
+      "fuente": "ALDEA",
+      "cantidad": 197
+    },
+    {
+      "anio": "2020",
+      "fuente": "ALDEA",
+      "cantidad": 117
+    },
+    {
+      "anio": "2019",
+      "fuente": "ALDEA",
+      "cantidad": 105
+    },
+    {
+      "anio": "2018",
+      "fuente": "ALDEA",
+      "cantidad": 94
+    },
+    {
+      "anio": "2017",
+      "fuente": "ALDEA",
+      "cantidad": 159
+    },
+    {
+      "anio": "2016",
+      "fuente": "ALDEA",
+      "cantidad": 131
+    },
+    {
+      "anio": "2015",
+      "fuente": "ALDEA",
+      "cantidad": 121
+    },
+    {
+      "anio": "2014",
+      "fuente": "ALDEA",
+      "cantidad": 121
+    },
+    {
+      "anio": "2014",
+      "fuente": "Registro Civil",
+      "cantidad": 151
+    },
+    {
+      "anio": "2015",
+      "fuente": "Registro Civil",
+      "cantidad": 162
+    },
+    {
+      "anio": "2016",
+      "fuente": "Registro Civil",
+      "cantidad": 180
+    },
+    {
+      "anio": "2017",
+      "fuente": "Registro Civil",
+      "cantidad": 177
+    },
+    {
+      "anio": "2018",
+      "fuente": "Registro Civil",
+      "cantidad": 145
+    },
+    {
+      "anio": "2019",
+      "fuente": "Registro Civil",
+      "cantidad": 157
+    },
+    {
+      "anio": "2020",
+      "fuente": "Registro Civil",
+      "cantidad": 126
+    },
+    {
+      "anio": "2021",
+      "fuente": "Registro Civil",
+      "cantidad": 125
+    }
+  ]
+}
