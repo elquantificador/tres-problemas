@@ -1,21 +1,22 @@
 # ============================================================
 # Exportar los datos de los gráficos interactivos
 # Author: Daniel Sánchez Pazmiño
-# Purpose: Reunir los datos de los gráficos 1, 3 y 4 del artículo con la
+# Purpose: Reunir los datos de los cuatro gráficos del artículo con la
 #   misma limpieza de 01_describe_femicidios.R y escribirlos como JSON para
 #   los gráficos de Observable Plot del sitio de El Quantificador. El
-#   gráfico 2 (denuncias y su variación anual en dos paneles) se queda como
-#   imagen en el sitio.
+#   gráfico 2 lleva dos paneles: las denuncias por año y su variación anual.
 # Inputs:  data/raw/muertes_fem_fiscalia.csv, data/raw/femicidios_aldea.xlsx,
-#   data/raw/EDG_*.sav (leídos por code/cleaning/01_clean_registro_civil.R y
-#   code/cleaning/02_clean_mingob.R)
-# Outputs: outputs/observable/grafico1.json, grafico3.json y grafico4.json
+#   data/raw/fiscalia_denuncias.xlsx, data/raw/EDG_*.sav (leídos por
+#   code/cleaning/01_clean_registro_civil.R, 02_clean_mingob.R y
+#   03_clean_fiscalia_denuncias.R)
+# Outputs: outputs/observable/grafico1.json a grafico4.json
 # ============================================================
 
 # 0. Setup ----
 
 library(tidyverse)
 library(jsonlite)
+library(readxl)
 
 article_slug <- "femicidios-2023"
 source_script <- "code/analysis/02_export_observable_json.R"
@@ -37,6 +38,11 @@ dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 source("code/cleaning/02_clean_mingob.R")
 
+# 03_clean_fiscalia_denuncias.R deja las denuncias de femicidio por año
+# (femicidios_fiscalia_yr) y su variación anual (fem_pct_chg).
+
+source("code/cleaning/03_clean_fiscalia_denuncias.R")
+
 muertes_fem <-
   read_csv("data/raw/muertes_fem_fiscalia.csv", show_col_types = FALSE) |>
   filter(tipo != "Total")
@@ -48,6 +54,27 @@ muertes_fem <-
 deaths_by_type <-
   muertes_fem |>
   transmute(anio = as.character(año), tipo, cantidad)
+
+# Gráfico 2: denuncias de femicidio por año y su variación porcentual
+# respecto del año anterior, en dos paneles como el gráfico de R.
+
+complaints_panels <- bind_rows(
+  femicidios_fiscalia_yr |>
+    transmute(
+      panel = "denuncias",
+      anio = as.character(anio),
+      serie = "Denuncias",
+      valor = count
+    ),
+  fem_pct_chg |>
+    transmute(
+      panel = "variacion",
+      anio = as.character(year),
+      serie = "Variación anual",
+      valor = round(pct_change, 1)
+    )
+) |>
+  arrange(panel, anio)
 
 # Gráfico 3: muertes violentas de mujeres como porcentaje del total.
 
@@ -78,6 +105,20 @@ caption_grafico1 <- paste(
   "Las etiquetas muestran los totales de femicidios y otras muertes, que",
   "incluyen asesinatos, homicidios intencionales, sicariatos, robos,",
   "ejecuciones extrajudiciales, entre otros."
+)
+
+# Nota tal como aparece en la imagen publicada del gráfico 2.
+
+caption_grafico2 <- paste(
+  "Se muestran las denuncias del delito de femicidio (art. 141 del COIP)",
+  "anualmente en el panel derecho y la tasa de crecimiento anual de las",
+  "mismas en el panel derecho. Los datos provienen de un pedido de",
+  "información realizado a la FGE (estadistica@fiscalia.gob.ec) por los",
+  "autores, presentando las denuncias desde agosto de 2014 hasta octubre de",
+  "2022. Se toman en cuenta el número de registros (filas) por año",
+  "existentes en la base de datos, puesto que un mayor número de víctimas o",
+  "de noticias de delito (NDD) no necesariamente comprende un mayor número",
+  "de delitos o denuncias en sí."
 )
 
 caption_grafico3 <- paste(
@@ -125,6 +166,53 @@ charts <- list(
     ),
     source_script = source_script,
     data = deaths_by_type
+  ),
+  grafico2 = list(
+    id = paste0(article_slug, "-grafico2"),
+    kind = "panel-ci",
+    config = list(
+      heading = list(
+        title = "Denuncias de Femicidios en Ecuador 2014-2022",
+        subtitle = "Fuente: Fiscalía General del Estado (FGE)"
+      ),
+      source_note = caption_grafico2,
+      panel = "panel",
+      category = "anio",
+      series = "serie",
+      value = "valor",
+      category_label = "Año",
+      hide_legend = TRUE,
+      bar_stroke = "#000000",
+      bar_width = 0.7,
+      height = 380,
+      height_compact = 300,
+      panels = list(
+        list(
+          id = "denuncias",
+          mark = "bar",
+          y_label = "Número de denuncias de femicidios",
+          value_label = "Denuncias",
+          decimals = 0,
+          value_domain = c(0, 120),
+          value_ticks = seq(0, 90, 30),
+          palette = list("Denuncias" = purple_women)
+        ),
+        list(
+          id = "variacion",
+          mark = "line",
+          category_order = as.character(2015:2022),
+          y_label = "Variación anual (%)",
+          value_label = "Variación anual",
+          value_unit = "%",
+          decimals = 1,
+          value_domain = c(-35, 215),
+          value_ticks = seq(0, 200, 50),
+          palette = list("Variación anual" = purple_women)
+        )
+      )
+    ),
+    source_script = source_script,
+    data = complaints_panels
   ),
   grafico3 = list(
     id = paste0(article_slug, "-grafico3"),
