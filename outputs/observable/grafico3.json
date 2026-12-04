@@ -1,0 +1,80 @@
+{
+  "id": "femicidios-2023-grafico3",
+  "kind": "line",
+  "config": {
+    "heading": {
+      "title": "Muertes Violentas en Ecuador 2011-2020",
+      "subtitle": "Fuente: Registro Civil"
+    },
+    "source_note": "Se muestra el porcentaje de muertes violentas de mujeres como porcentaje (%) del total entre hombres y mujeres reportadas por el Registro Civil (datos disponibles en el INEC).",
+    "x": "anio",
+    "y": "porcentaje",
+    "series": "serie",
+    "y_label": "Porcentaje (%) de muertes sobre el total",
+    "y_domain": [8, 20],
+    "y_ticks": [8, 10, 12, 14, 16, 18, 20],
+    "value_format": "decimal2",
+    "show_points": true,
+    "palette": {
+      "Mujeres": "#88398a"
+    }
+  },
+  "source_script": "code/analysis/02_export_observable_json.R",
+  "data": [
+    {
+      "anio": "2011",
+      "serie": "Mujeres",
+      "porcentaje": 11.26
+    },
+    {
+      "anio": "2012",
+      "serie": "Mujeres",
+      "porcentaje": 11.78
+    },
+    {
+      "anio": "2013",
+      "serie": "Mujeres",
+      "porcentaje": 12.51
+    },
+    {
+      "anio": "2014",
+      "serie": "Mujeres",
+      "porcentaje": 13.62
+    },
+    {
+      "anio": "2015",
+      "serie": "Mujeres",
+      "porcentaje": 15.9
+    },
+    {
+      "anio": "2016",
+      "serie": "Mujeres",
+      "porcentaje": 18.89
+    },
+    {
+      "anio": "2017",
+      "serie": "Mujeres",
+      "porcentaje": 18.23
+    },
+    {
+      "anio": "2018",
+      "serie": "Mujeres",
+      "porcentaje": 14.2
+    },
+    {
+      "anio": "2019",
+      "serie": "Mujeres",
+      "porcentaje": 12.54
+    },
+    {
+      "anio": "2020",
+      "serie": "Mujeres",
+      "porcentaje": 11.58
+    },
+    {
+      "anio": "2021",
+      "serie": "Mujeres",
+      "porcentaje": 9.31
+    }
+  ]
+}

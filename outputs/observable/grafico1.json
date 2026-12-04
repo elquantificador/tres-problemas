@@ -1,0 +1,129 @@
+{
+  "id": "femicidios-2023-grafico1",
+  "kind": "facet-bar",
+  "config": {
+    "heading": {
+      "title": "Muertes de Mujeres en Contexto Delictivo 2014-2022",
+      "subtitle": "Fuente: Consejo Nacional para la Igualdad de Género"
+    },
+    "source_note": "El gráfico representa las muertes de mujeres en contexto delictivo desde agosto de 2014, cuando se tipificó el delito de femicido en el COIP ecuatoriano, hasta finales de octubre del 2022, cuando los datos fueron extraídos del panel de visualización del Consejo Nacional para la Igualdad de Género, localizado en la página web de la Fiscalía General del Estado. Las etiquetas muestran los totales de femicidios y otras muertes, que incluyen asesinatos, homicidios intencionales, sicariatos, robos, ejecuciones extrajudiciales, entre otros.",
+    "x": "anio",
+    "series": "tipo",
+    "series_order": ["Otras", "Femicidio"],
+    "stack": true,
+    "y": "cantidad",
+    "value_axis_label": "Número de muertes",
+    "group_width": 0.7,
+    "palette": {
+      "Femicidio": "#88398a",
+      "Otras": "#52307c"
+    },
+    "tip_fields": [
+      {
+        "field": "anio",
+        "label": "Año"
+      },
+      {
+        "field": "tipo",
+        "label": "Tipo de muerte"
+      },
+      {
+        "field": "cantidad",
+        "label": "Muertes"
+      }
+    ]
+  },
+  "source_script": "code/analysis/02_export_observable_json.R",
+  "data": [
+    {
+      "anio": "2014",
+      "tipo": "Femicidio",
+      "cantidad": 25
+    },
+    {
+      "anio": "2015",
+      "tipo": "Femicidio",
+      "cantidad": 56
+    },
+    {
+      "anio": "2016",
+      "tipo": "Femicidio",
+      "cantidad": 66
+    },
+    {
+      "anio": "2017",
+      "tipo": "Femicidio",
+      "cantidad": 100
+    },
+    {
+      "anio": "2018",
+      "tipo": "Femicidio",
+      "cantidad": 66
+    },
+    {
+      "anio": "2019",
+      "tipo": "Femicidio",
+      "cantidad": 62
+    },
+    {
+      "anio": "2020",
+      "tipo": "Femicidio",
+      "cantidad": 73
+    },
+    {
+      "anio": "2021",
+      "tipo": "Femicidio",
+      "cantidad": 70
+    },
+    {
+      "anio": "2022",
+      "tipo": "Femicidio",
+      "cantidad": 51
+    },
+    {
+      "anio": "2014",
+      "tipo": "Otras",
+      "cantidad": 44
+    },
+    {
+      "anio": "2015",
+      "tipo": "Otras",
+      "cantidad": 116
+    },
+    {
+      "anio": "2016",
+      "tipo": "Otras",
+      "cantidad": 111
+    },
+    {
+      "anio": "2017",
+      "tipo": "Otras",
+      "cantidad": 96
+    },
+    {
+      "anio": "2018",
+      "tipo": "Otras",
+      "cantidad": 73
+    },
+    {
+      "anio": "2019",
+      "tipo": "Otras",
+      "cantidad": 87
+    },
+    {
+      "anio": "2020",
+      "tipo": "Otras",
+      "cantidad": 92
+    },
+    {
+      "anio": "2021",
+      "tipo": "Otras",
+      "cantidad": 157
+    },
+    {
+      "anio": "2022",
+      "tipo": "Otras",
+      "cantidad": 228
+    }
+  ]
+}
