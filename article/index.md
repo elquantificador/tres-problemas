@@ -15,7 +15,7 @@ tags:
 - Femicidios
 - Datos públicos
 description: En este 8M, El Quantificador inicia su entrega de Febrero - Agosto 2023 con una investigación inédita sobre la estadística de crímenes de género liderada por el Estado y la sociedad civil ecuatoriana. Los hallazgos descubren tres graves problemas en el uso de la estadística del sector púiblico, que exigen un accionar immediato para manejar la compleja realidad de género en el país.
-doc_id: QNT-4E1C-43C5-F97B
+doc_id: QNT-6702-62DA-F0AE
 edition: Febrero - Agosto 2023
 bibliography: references.bib
 csl: citation-es.csl
